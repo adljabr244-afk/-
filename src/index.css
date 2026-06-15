@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-scan: scan 3s linear infinite;
+  --animate-fade-in: fadeIn 0.4s ease-out;
+
+  @keyframes scan {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translate3d(0, 4px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+}
+
+/* Eliminate screen tearing, static noise, and horizontal flickering on mobile / iframe previews */
+.force-gpu {
+  transform: translate3d(0, 0, 0) !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  perspective: 1000px !important;
+  will-change: transform, opacity !important;
+}
+
+/* Stabilize responsive charts and SVGs against rendering corruption */
+.recharts-responsive-container,
+.recharts-wrapper,
+svg {
+  transform: translate3d(0, 0, 0) !important;
+  backface-visibility: hidden !important;
+  will-change: transform !important;
+}
+
+/* --- Night Mode Overrides --- */
+.night-mode {
+  background-color: #0F0E0D !important;
+  color: #ECE7DF !important;
+}
+
+/* App containers */
+.night-mode #app_root_layout,
+.night-mode main,
+.night-mode body,
+.night-mode .bg-\[\#FAF6F0\],
+.night-mode .bg-\[\#FAF6F0\]\/60 {
+  background-color: #11100F !important;
+  color: #ECE7DF !important;
+}
+
+/* Sidebar and Cards */
+.night-mode aside,
+.night-mode .bg-white,
+.night-mode .bg-neutral-50,
+.night-mode .bg-gray-50,
+.night-mode .bg-slate-50 {
+  background-color: #191816 !important;
+  color: #ECE7DF !important;
+}
+
+/* Modal overlays and dialogs */
+.night-mode .bg-white\/95 {
+  background-color: rgba(25, 24, 22, 0.95) !important;
+}
+.night-mode .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Borders */
+.night-mode .border-\[\#EBE3D5\],
+.night-mode .border-gray-150,
+.night-mode .border-gray-200,
+.night-mode .border-gray-100,
+.night-mode .divide-y > *,
+.night-mode .divide-\[\#EBE3D5\] > * {
+  border-color: #2D2A26 !important;
+}
+
+/* General Text Overrides */
+.night-mode .text-gray-900,
+.night-mode .text-gray-805,
+.night-mode .text-gray-800,
+.night-mode .text-slate-900,
+.night-mode .text-slate-800,
+.night-mode .text-slate-850,
+.night-mode .text-gray-850 {
+  color: #ECE7DF !important;
+}
+
+.night-mode .text-gray-600,
+.night-mode .text-gray-550,
+.night-mode .text-gray-500,
+.night-mode .text-gray-450,
+.night-mode .text-gray-400,
+.night-mode .text-slate-600,
+.night-mode .text-slate-500,
+.night-mode .text-slate-550 {
+  color: #A39E94 !important;
+}
+
+.night-mode .text-gray-700,
+.night-mode .text-slate-700 {
+  color: #DDD8CF !important;
+}
+
+/* Input Fields and Selects */
+.night-mode input[type="text"],
+.night-mode input[type="email"],
+.night-mode input[type="password"],
+.night-mode input[type="search"],
+.night-mode input[type="number"],
+.night-mode textarea,
+.night-mode select {
+  background-color: #232220 !important;
+  border-color: #383531 !important;
+  color: #ECE7DF !important;
+}
+
+.night-mode select option {
+  background-color: #191816 !important;
+  color: #ECE7DF !important;
+}
+
+.night-mode placeholder-gray-400::-webkit-input-placeholder,
+.night-mode ::placeholder {
+  color: #726E65 !important;
+}
+
+/* Chat bubbles or story feeds */
+.night-mode .bg-slate-100,
+.night-mode .bg-slate-50,
+.night-mode .bg-indigo-50,
+.night-mode .bg-indigo-50\/80,
+.night-mode .bg-amber-50\/50,
+.night-mode .bg-amber-50,
+.night-mode .bg-emerald-50 {
+  background-color: #21201D !important;
+  color: #ECE7DF !important;
+}
+
+.night-mode .text-indigo-700,
+.night-mode .text-indigo-800 {
+  color: #9C8CFF !important;
+}
+
+.night-mode .text-emerald-700,
+.night-mode .text-emerald-800,
+.night-mode .text-emerald-850 {
+  color: #8CFFB5 !important;
+}
+
+.night-mode .border-emerald-200 {
+  border-color: #204A30 !important;
+}
+
+.night-mode .text-amber-800,
+.night-mode .text-amber-700,
+.night-mode .text-amber-600 {
+  color: #FFE18C !important;
+}
+
+.night-mode .bg-amber-100\/60,
+.night-mode .bg-amber-50\/50 {
+  background-color: #2F2A1E !important;
+}
+
+/* Extra safety for high strain tables/attendance items */
+.night-mode table,
+.night-mode th,
+.night-mode td {
+  border-color: #2D2A26 !important;
+}
+
+.night-mode .bg-emerald-500\/10 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+.night-mode .bg-red-500\/10 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+/* Active background states */
+.night-mode .hover\:bg-gray-100:hover,
+.night-mode .hover\:bg-gray-50:hover,
+.night-mode .hover\:bg-slate-100:hover,
+.night-mode .hover\:bg-\[\#FAF6F0\]:hover {
+  background-color: #282623 !important;
+}
+
+

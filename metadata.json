@@ -1,0 +1,11 @@
+{
+  "name": "Remix: إدارة خدمات الكنيسة",
+  "description": "تطبيق متكامل لإدارة الخدمات الكنسية، بما في ذلك إدارة الاجتماعات، تسجيل الحضور ببصمة الوجه والباركود الكنسي، الإحصائيات الشاملة، والدردشة والقصص (الستوري).",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

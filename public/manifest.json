@@ -1,0 +1,21 @@
+{
+  "short_name": "الرعاية الكنسية",
+  "name": "منظومة الرعاية والخدمات الكنسية الذكية",
+  "icons": [
+    {
+      "src": "/church_icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/church_icon.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#FAF6F0",
+  "theme_color": "#4A0E17",
+  "display": "standalone",
+  "orientation": "portrait"
+}

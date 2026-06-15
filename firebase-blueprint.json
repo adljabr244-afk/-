@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "BiometricScanLog": {
+      "title": "Biometric Scan Log",
+      "description": "Represents single biometric attendance matching record saved to cloud services.",
+      "type": "object",
+      "properties": {
+        "meetingId": {
+          "type": "string",
+          "description": "The unique ID of the meeting/liturgy event."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The unique system ID of the user."
+        },
+        "userName": {
+          "type": "string",
+          "description": "Name of the matched church attendee."
+        },
+        "barcode": {
+          "type": "string",
+          "description": "The card barcode index code (e.g. CH-Mxxx)."
+        },
+        "method": {
+          "type": "string",
+          "enum": ["face", "barcode"],
+          "description": "Verification capture method."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Exact ISO-8601 recording date."
+        },
+        "deviceChecksum": {
+          "type": "integer",
+          "description": "Calculated raw pixel brightness sum."
+        },
+        "faceSignatureCode": {
+          "type": "string",
+          "description": "The generated analog signature token extracted from the real video frame."
+        },
+        "matchScorePercentage": {
+          "type": "number",
+          "description": "Matcher rating percentage correlation factor."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent"]
+        }
+      },
+      "required": ["meetingId", "userId", "userName", "barcode", "method", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/attendance_biometric_logs/{logId}": {
+      "schema": "BiometricScanLog",
+      "description": "Historical audits and confirmation of biometric scanning checks."
+    }
+  }
+}
